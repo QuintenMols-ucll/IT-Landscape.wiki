@@ -2,5 +2,5 @@ Docker Compose is een tool waarmee je meerdere Docker-containers kunt definiëre
 
 Voorbeeld Docker Compose:
 
-[https://miro.medium.com/v2/resize:fit:524/1*TeBgetHlGCePc9Nq0__AtQ.png](Docker Compose code)
+![Docker Compose code](https://miro.medium.com/v2/resize:fit:640/format:webp/1*TeBgetHlGCePc9Nq0__AtQ.png)
 

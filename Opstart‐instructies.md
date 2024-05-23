@@ -33,8 +33,7 @@ services:
 
 volumes:
   drupal-data:
-  db-data:
-`
+  db-data:`
 
 ## Stap 3: Docker containers opstarten
 Voer het volgende commando uit:

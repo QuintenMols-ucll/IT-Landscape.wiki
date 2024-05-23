@@ -4,37 +4,7 @@ Ga naar de [website van Docker](https://www.docker.com/get-started/) en installe
 ## Stap 2: Aanmaken Docker Compose bestand
 1. Maak een nieuwe map aan
 1. Maak in de map een bestand aan genaamd 'docker-compose.yml' met daarin volgende code:
-`version: '3.1'
-
-services:
-  drupal:
-    image: drupal:9
-    ports:
-      - 8080:80
-    environment:
-      DRUPAL_DB_HOST: db
-      DRUPAL_DB_NAME: drupal
-      DRUPAL_DB_USER: drupal
-      DRUPAL_DB_PASSWORD: drupal
-    volumes:
-      - drupal-data:/var/www/html
-    depends_on:
-      - db
-
-  db:
-    image: mysql:5.7
-    environment:
-      MYSQL_ROOT_PASSWORD: example
-      MYSQL_DATABASE: drupal
-      MYSQL_USER: drupal
-      MYSQL_PASSWORD: drupal
-    volumes:
-      - db-data:/var/lib/mysql
-
-volumes:
-  drupal-data:
-  db-data:
-`
+![Schermafbeelding 2024-05-23 231159](https://github.com/QuintenMols-ucll/IT-Landscape/assets/113980537/b29c3dae-4b4e-4eb3-951c-8d2ac55c0e3c)
 
 ## Stap 3: Docker containers opstarten
 Voer het volgende commando uit:

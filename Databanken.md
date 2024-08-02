@@ -25,7 +25,7 @@ Ga naar de [website van Docker](https://www.docker.com/get-started/) en installe
 
     volumes:
       mongodb_data:
-    ```
+```
 
 ## Stap 3: Docker containers opstarten
 Voer het volgende commando uit:

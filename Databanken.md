@@ -9,6 +9,22 @@ Ga naar de [website van Docker](https://www.docker.com/get-started/) en installe
 1. Maak in de map een bestand aan genaamd 'docker-compose.yml' met daarin volgende code:
 ![mongodb](https://github.com/QuintenMols-ucll/IT-Landscape/assets/113980537/5a51fe73-069e-499a-9cdc-8b8aa8a4cb8b)
 
+`version: "3.1"
+
+services:
+  mongodb:
+    image: mongo:latest
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mijnGebruiker
+      MONGO_INITDB_ROOT_PASSWORD: mijnWachtwoord
+    ports:
+      - "8080:8080"
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:`
+
 ## Stap 3: Docker containers opstarten
 Voer het volgende commando uit:
 `docker-compose up -d`

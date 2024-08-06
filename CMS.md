@@ -25,7 +25,6 @@ Ga naar de [website van Docker](https://www.docker.com/get-started/) en installe
 ## Stap 2: Aanmaken Docker Compose bestand
 1. Maak een nieuwe map aan
 1. Maak in de map een bestand aan genaamd 'docker-compose.yml' met daarin volgende code:
-![Schermafbeelding 2024-05-23 231159](https://github.com/QuintenMols-ucll/IT-Landscape/assets/113980537/b29c3dae-4b4e-4eb3-951c-8d2ac55c0e3c)
 ```yaml
 version: "3.1"
 

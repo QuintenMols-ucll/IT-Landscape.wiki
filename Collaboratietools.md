@@ -84,7 +84,13 @@ Een Dockerfile is een tekstbestand waarin de instructies worden gespecificeerd v
 
 Voorbeeld Dockerfile:
 
-![Docker code](https://www.strato.nl/_assets_dut/company/seo/docker-tutorial-30.jpeg)
+```yaml
+FROM node:20-alpine
+WORKDIR /app
+COPY . .
+RUN yarn install --production
+CMD ["node", "./src/index.js"]
+```
 
 
 # Docker Compose
@@ -92,4 +98,35 @@ Docker Compose is een tool waarmee je meerdere Docker-containers kunt definiëre
 
 Voorbeeld Docker Compose:
 
-![Docker Compose code](https://miro.medium.com/v2/resize:fit:640/format:webp/1*TeBgetHlGCePc9Nq0__AtQ.png)
+```yaml
+version: "3.1"
+
+services:
+  drupal:
+    image: drupal:9
+    ports:
+      - 4080:80
+    environment:
+      DRUPAL_DB_HOST: db
+      DRUPAL_DB_NAME: drupal
+      DRUPAL_DB_USER: drupal
+      DRUPAL_DB_PASSWORD: drupal
+    volumes:
+      - drupal-data:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+      MYSQL_DATABASE: drupal
+      MYSQL_USER: drupal
+      MYSQL_PASSWORD: drupal
+    volumes:
+      - db-data:/var/lib/mysql
+
+volumes:
+  drupal-data:
+  db-data:
+```

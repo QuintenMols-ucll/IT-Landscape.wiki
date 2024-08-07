@@ -1,6 +1,6 @@
-## Inleiding
+# Inleiding
 
-
+# Stappenplan
 ## Stap 1: Docker installeren
 Ga naar de [website van Docker](https://www.docker.com/get-started/) en installeer Docker voor jouw besturingssysteem.
 

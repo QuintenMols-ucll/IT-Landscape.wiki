@@ -3,22 +3,85 @@
 * Installeer [Git client](https://git-scm.com/downloads)
 * Installeer [Visual Studio Code](https://code.visualstudio.com/)
 
-## Maak een docker image
+## Basis Docker Image creëren
 1. Clone de Github repository met volgend commando
 `git clone https://github.com/docker/getting-started-app.git`
 1. Ga naar de getting-started-app directory
 `cd getting-started-app`
 1. Maak een leeg bestand aan genaamd Dockerfile
 `touch Dockerfile`
-1. Open een IDE en zet er de volgende code in
-`# syntax=docker/dockerfile:1 FROM node:18-alpine 
-WORKDIR /app 
-COPY . . 
-RUN yarn install --production 
+1. Zet er de volgende code in
+```yaml
+FROM node:18-alpine
+WORKDIR /app
+COPY . .
+RUN yarn install --production
 CMD ["node", "src/index.js"]
-EXPOSE 3000`
-1. Bouw de Docker image
-`docker build -t getting-started .`
-1. Start de container op
-`docker run -dp 127.0.0.1:3000:3000 getting-started`
-1. De applicatie is opgestart. Bekijk het via [http://localhost:3000](http://localhost:3000)
+EXPOSE 3000
+```
+## CI/CD Pipeline configureren
+1. Maak een folder en bestand aan
+```yaml
+mkdir -p .github/workflows
+touch .github/workflows/docker-image.yml
+```
+1. Configureer de workflow
+```yaml
+name: Build and Push Docker Image
+
+on:
+  push:
+    branches: ['main']
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build-and-push-image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@v4
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+
+      - name: Build and push Docker image
+        id: push
+        uses: docker/build-push-action@v2
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+
+      - name: Generate artifact attestation
+        uses: actions/attest-build-provenance@v1
+        with:
+          subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+```
+1. Commit en push de workflow
+```yaml
+git add .github/workflows/docker-image.yml
+git commit -m "Add CI/CD pipeline for Docker image"
+git push origin main
+```

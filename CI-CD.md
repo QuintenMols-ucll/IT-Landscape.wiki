@@ -25,7 +25,7 @@ EXPOSE 3000
 mkdir -p .github/workflows
 touch .github/workflows/docker-image.yml
 ```
-1. Configureer de workflow
+2. Configureer de workflow
 ```yaml
 name: Publish Docker image
 
@@ -83,7 +83,7 @@ jobs:
           subject-digest: ${{ steps.push.outputs.digest }}
           push-to-registry: true
 ```
-1.  Commit en push de workflow
+3.  Commit en push de workflow
 ```yaml
 git add .github/workflows/docker-image.yml
 git commit -m "Add CI/CD pipeline for Docker image"
